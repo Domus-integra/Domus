@@ -487,23 +487,23 @@ const lockFeatures = [
   {
     id: 'biometria',
     label: 'Biometria & Facial 3D',
-    desc: 'Destrave a porta em menos de 0,5s com leitura digital de alta precisão ou reconhecimento facial 3D mesmo no escuro.',
-    image: '/fechadura-eletronica.jpg',
-    slotLabel: 'Foto 1 • Fechadura Smart'
+    desc: 'Destrave em menos de 0,5s com reconhecimento facial 3D (Control iD) ou biometria digital de alta precisão nas linhas Intelbras e Nice.',
+    image: '/fechadura-facial-controlid.jpg',
+    slotLabel: '1. Biometria & Facial 3D'
   },
   {
     id: 'app',
     label: 'Acesso via App',
-    desc: 'Abra a porta de onde estiver pelo celular, receba notificações de acesso e crie senhas temporárias para visitas.',
-    image: '/Central1.jpg',
-    slotLabel: 'Espaço 2 • Integração / App'
+    desc: 'Abra a porta de onde estiver pelo celular, receba notificações de acesso em tempo real e crie senhas temporárias para visitas.',
+    image: '/fechadura-app-intelbras.jpg',
+    slotLabel: '2. Acesso via App'
   },
   {
     id: 'instalacao',
     label: 'Instalação Própria',
-    desc: 'Equipe técnica própria para instalação limpa e precisa em portas de madeira, pivotantes ou vidro, pronta para uso.',
-    image: '/modulo-automacao.jpg',
-    slotLabel: 'Espaço 3 • Instalação / Vídeo'
+    desc: 'Equipe técnica própria especializada em fechaduras Intelbras, Nice e Control iD, com embutimento e acabamento impecável na sua porta.',
+    image: '/fechadura-instalacao.jpg',
+    slotLabel: '3. Instalação Própria'
   }
 ];
 
@@ -1762,6 +1762,9 @@ const Footer = () => {
 // --- Main App ---
 
 const partnerBrands = [
+  'Control iD',
+  'Intelbras',
+  'Nice',
   'Tuya',
   'Harman Kardon',
   'Denon',
@@ -1770,7 +1773,6 @@ const partnerBrands = [
   'Onkyo',
   'Panasonic',
   'Formovie',
-  'Intelbras',
   'JBL'
 ];
 
