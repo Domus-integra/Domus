@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { 
   Crown,
@@ -893,7 +893,7 @@ const ServiceSection = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.1 }}
               transition={{ duration: 0.35, delay: Math.min(index * 0.05, 0.3) }}
-              className={`group bg-surface rounded-3xl overflow-hidden border transition-all duration-300 relative hover:-translate-y-1 ${
+              className={`group bg-surface rounded-3xl overflow-hidden border transition-all duration-300 relative hover:-translate-y-1 scroll-mt-28 ${
                 index === 0 
                   ? 'border-accent/80 hover:border-blue-400 shadow-2xl shadow-accent/20 md:col-span-2 lg:col-span-3 lg:flex' 
                   : 'border-white/10 hover:border-blue-500/40 hover:shadow-2xl hover:shadow-blue-950/30'
@@ -1777,6 +1777,20 @@ const partnerBrands = [
 ];
 
 export default function App() {
+  useEffect(() => {
+    const hash = window.location.hash;
+    if (hash) {
+      const targetId = hash.replace('#', '');
+      const timer = window.setTimeout(() => {
+        const el = document.getElementById(targetId);
+        if (el) {
+          el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }, 150);
+      return () => window.clearTimeout(timer);
+    }
+  }, []);
+
   return (
     <div className="min-h-screen selection:bg-blue-500/20 selection:text-blue-900">
       <Navbar />
