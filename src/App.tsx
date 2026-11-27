@@ -1776,18 +1776,46 @@ const partnerBrands = [
   'JBL'
 ];
 
+const routeToElementId: Record<string, string> = {
+  '/fechadura-eletronica': 'destaque-fechaduras',
+  '/fechaduras-eletronicas': 'destaque-fechaduras',
+  '/fechaduras': 'destaque-fechaduras',
+  '/projetos-completos': 'destaque-projetos',
+  '/automacao-descentralizada': 'service-card-decentralized',
+  '/iluminacao-inteligente': 'service-card-lighting',
+  '/seguranca-monitoramento': 'service-card-security',
+  '/home-cinema': 'service-card-entertainment',
+  '/climatizacao': 'service-card-climated',
+  '/redes-wifi': 'service-card-network',
+  '/automacao-centralizada': 'service-card-integration'
+};
+
 export default function App() {
   useEffect(() => {
-    const hash = window.location.hash;
-    if (hash) {
-      const targetId = hash.replace('#', '');
-      const timer = window.setTimeout(() => {
+    const pathname = window.location.pathname.replace(/\/+$/, '').toLowerCase();
+    const hash = window.location.hash.replace('#', '');
+    const params = new URLSearchParams(window.location.search);
+    const servicoParam = params.get('servico') || '';
+
+    const targetId =
+      routeToElementId[pathname] ||
+      routeToElementId[`/${hash}`] ||
+      routeToElementId[`/${servicoParam}`] ||
+      hash;
+
+    if (targetId) {
+      const scrollToTarget = () => {
         const el = document.getElementById(targetId);
         if (el) {
           el.scrollIntoView({ behavior: 'smooth', block: 'start' });
         }
-      }, 150);
-      return () => window.clearTimeout(timer);
+      };
+      const t1 = window.setTimeout(scrollToTarget, 100);
+      const t2 = window.setTimeout(scrollToTarget, 450);
+      return () => {
+        window.clearTimeout(t1);
+        window.clearTimeout(t2);
+      };
     }
   }, []);
 
